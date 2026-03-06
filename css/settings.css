@@ -1,0 +1,77 @@
+/* ============================================================
+   SETTINGS.CSS — Tela de configurações do paciente
+   ============================================================ */
+
+.settings-section { margin-bottom: 24px; }
+
+.settings-title {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 12px;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border2);
+}
+
+.settings-row:last-child { border-bottom: none; }
+.settings-row-label      { font-size: .92rem; font-weight: 500; }
+.settings-row-sub        { font-size: .78rem; color: var(--text2); margin-top: 2px; }
+
+/* ---- TOGGLE (dark mode) ---- */
+.toggle {
+  position: relative;
+  width: 48px;
+  height: 26px;
+}
+
+.toggle input { opacity: 0; width: 0; height: 0; }
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: var(--border);
+  border-radius: 13px;
+  transition: .3s;
+}
+
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  left: 3px;
+  top: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: .3s;
+}
+
+.toggle input:checked + .toggle-slider               { background: var(--primary); }
+.toggle input:checked + .toggle-slider::before       { transform: translateX(22px); }
+
+/* ---- BOTÕES DE IDIOMA ---- */
+.lang-btns { display: flex; gap: 6px; }
+
+.lang-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-secondary);
+  font-size: .82rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text2);
+  transition: var(--ease) .15s;
+}
+
+.lang-btn.active,
+.lang-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }

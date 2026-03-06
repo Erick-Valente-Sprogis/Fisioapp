@@ -1,0 +1,53 @@
+/* ============================================================
+   HOME.CSS — Tela home do paciente
+   ============================================================ */
+
+.daily-exercises {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.daily-ex-card {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  aspect-ratio: 1;
+  box-shadow: var(--shadow);
+  transition: var(--ease) .2s;
+}
+
+.daily-ex-card:hover { transform: scale(1.02); }
+
+.daily-ex-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+}
+
+.daily-ex-name {
+  font-weight: 700;
+  font-size: .88rem;
+  text-align: center;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+}
+
+.play-btn-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .2);
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+.daily-ex-card:hover .play-btn-overlay { opacity: 1; }

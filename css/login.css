@@ -1,0 +1,53 @@
+/* ============================================================
+   LOGIN.CSS — Tela de login
+   ============================================================ */
+
+.login-bg {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+}
+
+.login-logo {
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -.04em;
+  margin-bottom: 6px;
+}
+
+.login-sub {
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .7);
+  margin-bottom: 40px;
+}
+
+.login-card {
+  background: #fff;
+  border-radius: var(--r-xl);
+  padding: 28px 24px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, .25);
+}
+
+[data-theme="dark"] .login-card { background: var(--bg-card); }
+
+.login-card-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.login-card-sub {
+  font-size: .82rem;
+  color: var(--text2);
+  margin-bottom: 22px;
+}

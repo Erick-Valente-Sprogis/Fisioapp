@@ -1,0 +1,71 @@
+/* ============================================================
+   CALENDAR.CSS — Tela de calendário
+   ============================================================ */
+
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.cal-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--text3);
+  padding: 8px 0;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  font-size: .85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--ease) .15s;
+  color: var(--text);
+}
+
+.cal-day:hover:not(.empty):not(.other-month) { background: var(--bg-secondary); }
+.cal-day.selected   { background: var(--primary); color: #fff; font-weight: 700; }
+.cal-day.today      { border: 2px solid var(--accent); }
+.cal-day.empty,
+.cal-day.other-month { color: var(--text3); cursor: default; }
+.cal-day.other-month { opacity: .4; }
+
+/* ---- DIAS SELECIONADOS ---- */
+.selected-days-list {
+  margin-top: 18px;
+  padding: 14px;
+  background: var(--bg-secondary);
+  border-radius: var(--r);
+}
+
+.selected-days-label {
+  font-size: .82rem;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 8px;
+}
+
+.selected-days-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}

@@ -1,0 +1,121 @@
+/* ============================================================
+   PATIENTS.CSS — Tela de pacientes (ADM)
+   ============================================================ */
+
+/* ---- GRID DE PACIENTES ---- */
+.patients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 14px;
+}
+
+.patient-card {
+  background: var(--bg-card);
+  border-radius: var(--r-lg);
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: var(--ease) .2s;
+  border: 2px solid transparent;
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.patient-card:hover    { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.patient-card.selected { border-color: var(--primary); background: rgba(11, 94, 94, .06); }
+
+.patient-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--border2);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--primary);
+  overflow: hidden;
+}
+
+.patient-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.patient-name {
+  font-size: .82rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--text);
+  line-height: 1.3;
+}
+
+.selected-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  background: var(--primary);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- BUSCA + FILTRO ---- */
+.search-filter-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+}
+
+.search-wrap input { padding-left: 38px; }
+
+.search-icon {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text3);
+}
+
+/* ---- BOTÃO PRÓXIMO FLUTUANTE ---- */
+.floating-next {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 40px);
+  max-width: 480px;
+  z-index: 300;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 16px 24px;
+  border-radius: var(--r-lg);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  animation: slideUp .3s var(--ease);
+}
+
+.floating-next.visible { display: block; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}

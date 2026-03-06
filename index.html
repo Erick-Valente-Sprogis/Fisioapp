@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt" data-theme="light">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FisioApp</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet"/>
+
+  <!-- CSS — base primeiro, depois os específicos de cada tela -->
+  <link rel="stylesheet" href="css/base.css"/>
+  <link rel="stylesheet" href="css/login.css"/>
+  <link rel="stylesheet" href="css/patients.css"/>
+  <link rel="stylesheet" href="css/calendar.css"/>
+  <link rel="stylesheet" href="css/exercises.css"/>
+  <link rel="stylesheet" href="css/profile.css"/>
+  <link rel="stylesheet" href="css/home.css"/>
+  <link rel="stylesheet" href="css/trainings.css"/>
+  <link rel="stylesheet" href="css/status.css"/>
+  <link rel="stylesheet" href="css/settings.css"/>
+</head>
+<body>
+<div id="app">
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- ============================================================
+       SCREEN: LOGIN
+       ============================================================ -->
+  <div class="screen active" id="screen-login">
+    <div class="login-bg">
+      <div class="login-logo">FisioApp</div>
+      <div class="login-sub" id="ls-tagline">Saúde em movimento</div>
+      <div class="login-card">
+        <div class="login-card-title" id="ls-welcome">Bem-vindo</div>
+        <div class="login-card-sub"   id="ls-enter">Entre com suas credenciais</div>
+        <div class="form-group">
+          <label class="form-label" id="ls-label-user">Nome ou Email</label>
+          <input class="form-input" id="login-user" type="text" placeholder="seu@email.com"/>
+          <div class="form-error" id="login-user-err"></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" id="ls-label-pw">Senha</label>
+          <input class="form-input" id="login-pw" type="password" placeholder="••••••••"/>
+          <div class="form-error" id="login-pw-err"></div>
+        </div>
+        <button class="btn btn-primary" id="ls-btn" onclick="doLogin()" style="background:var(--primary-dark)">Entrar</button>
+        <div style="text-align:center;margin-top:14px;">
+          <button class="link-btn" onclick="showForgot()" id="ls-forgot">Esqueci minha senha</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: PACIENTES (ADM)
+       ============================================================ -->
+  <div class="screen" id="screen-patients">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-patients">Pacientes</div>
+      <div id="header-right-patients"></div>
+    </div>
+    <div class="content" id="patients-content">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+        <button class="btn btn-primary btn-sm" onclick="goTo('screen-register-patient')" id="btn-new-patient">+ Cadastrar Paciente</button>
+      </div>
+      <div class="search-filter-row">
+        <div class="search-wrap" style="flex:1;">
+          <svg class="search-icon" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35" stroke-linecap="round"/></svg>
+          <input class="form-input" id="patient-search" style="padding-left:38px;" placeholder="Buscar paciente..." oninput="renderPatients()"/>
+        </div>
+        <select class="select-input" id="patient-sort" onchange="renderPatients()">
+          <option value="az"     id="opt-az">A → Z</option>
+          <option value="za"     id="opt-za">Z → A</option>
+          <option value="newest" id="opt-newest">Mais novos</option>
+          <option value="oldest" id="opt-oldest">Mais antigos</option>
+        </select>
+      </div>
+      <div class="patients-grid" id="patients-grid"></div>
+    </div>
+    <button class="floating-next" id="btn-next-patients" onclick="nextFromPatients()">Próximo →</button>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: CADASTRAR PACIENTE
+       ============================================================ -->
+  <div class="screen" id="screen-register-patient">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-new-patient">Cadastrar Paciente</div>
+    </div>
+    <div class="content">
+      <div class="form-group">
+        <label class="form-label" id="rp-lbl-name">Nome Completo</label>
+        <input class="form-input" id="rp-name" type="text" placeholder="João da Silva"/>
+        <div class="form-error" id="rp-name-err"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="rp-lbl-email">Email</label>
+        <input class="form-input" id="rp-email" type="email" placeholder="joao@email.com"/>
+        <div class="form-error" id="rp-email-err"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="rp-lbl-cpf">CPF</label>
+        <input class="form-input" id="rp-cpf" type="text" maxlength="14" placeholder="000.000.000-00" oninput="maskCPF(this)"/>
+        <div class="form-error" id="rp-cpf-err"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="rp-lbl-weight">Peso (kg)</label>
+        <input class="form-input" id="rp-weight" type="number" step="0.1" placeholder="70.5"/>
+        <div class="form-error" id="rp-weight-err"></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" id="rp-lbl-height">Altura (m)</label>
+        <input class="form-input" id="rp-height" type="number" step="0.01" placeholder="1.75"/>
+        <div class="form-error" id="rp-height-err"></div>
+      </div>
+      <button class="btn btn-primary" onclick="registerPatient()" id="rp-btn-save">Cadastrar Paciente</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: CALENDÁRIO
+       ============================================================ -->
+  <div class="screen" id="screen-calendar">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-calendar">Selecionar Dias</div>
+    </div>
+    <div class="content">
+      <div id="cal-selected-patients" style="margin-bottom:16px;"></div>
+      <div class="card">
+        <div class="cal-header">
+          <button class="cal-nav-btn" onclick="calNav(-1)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="var(--text2)"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="cal-title" id="cal-month-label"></div>
+          <button class="cal-nav-btn" onclick="calNav(1)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="var(--text2)"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="selected-days-list" id="selected-days-section" style="display:none;">
+        <div class="selected-days-label" id="sel-days-lbl">Dias selecionados:</div>
+        <div class="selected-days-chips" id="selected-days-chips"></div>
+      </div>
+      <div style="margin-top:18px;">
+        <button class="btn btn-primary" id="btn-cal-next" onclick="goTo('screen-exercises')" disabled style="opacity:.4;cursor:not-allowed;">Próximo →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: EXERCÍCIOS (ADM)
+       ============================================================ -->
+  <div class="screen" id="screen-exercises">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-exercises">Exercícios</div>
+    </div>
+    <div class="content">
+      <div id="ex-patients-chips" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;"></div>
+      <div class="day-nav-row">
+        <button class="cal-nav-btn" onclick="exDayNav(-1)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="var(--text2)"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="day-nav-label" id="ex-day-label"></div>
+        <button class="cal-nav-btn" onclick="exDayNav(1)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="var(--text2)"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="exercise-list" id="exercise-day-list"></div>
+      <button class="add-exercise-btn" onclick="openAddExercise()">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14" stroke-linecap="round"/></svg>
+        <span id="btn-add-ex">Adicionar Exercício</span>
+      </button>
+      <div style="margin-top:24px;">
+        <button class="btn btn-primary" onclick="saveExercises()" id="btn-save-ex">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: PERFIL DO PACIENTE (ADM)
+       ============================================================ -->
+  <div class="screen" id="screen-patient-profile">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-profile">Perfil do Paciente</div>
+    </div>
+    <div>
+      <div class="profile-avatar-wrap">
+        <div class="profile-avatar" id="pp-avatar"></div>
+        <div class="profile-name"   id="pp-name"></div>
+        <div class="profile-sub"    id="pp-sub"></div>
+      </div>
+      <div class="content">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <button class="btn btn-primary" onclick="goTo('screen-edit-patient')"   id="btn-edit-info">Editar Informações</button>
+          <button class="btn btn-outline" onclick="goToExercisesFromProfile()"    id="btn-reg-ex">Cadastrar Exercícios</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: EDITAR PACIENTE (ADM)
+       ============================================================ -->
+  <div class="screen" id="screen-edit-patient">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-edit-patient">Editar Paciente</div>
+    </div>
+    <div class="content">
+      <div class="form-group"><label class="form-label" id="ep-lbl-name">Nome Completo</label><input class="form-input" id="ep-name" type="text"/><div class="form-error" id="ep-name-err"></div></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-email">Email</label><input class="form-input" id="ep-email" type="email"/><div class="form-error" id="ep-email-err"></div></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-cpf">CPF</label><input class="form-input" id="ep-cpf" type="text" maxlength="14" oninput="maskCPF(this)"/><div class="form-error" id="ep-cpf-err"></div></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-pw">Senha</label><input class="form-input" id="ep-pw" type="password" placeholder="Nova senha (deixe vazio para manter)"/></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-age">Idade</label><input class="form-input" id="ep-age" type="number" min="0" max="130"/></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-weight">Peso (kg)</label><input class="form-input" id="ep-weight" type="number" step="0.1"/></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-height">Altura (m)</label><input class="form-input" id="ep-height" type="number" step="0.01"/></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-phone">Telefone</label><input class="form-input" id="ep-phone" type="tel" placeholder="(00) 00000-0000"/></div>
+      <div class="form-group"><label class="form-label" id="ep-lbl-address">Logradouro</label><input class="form-input" id="ep-address" type="text" placeholder="Rua, nº, bairro"/></div>
+      <button class="btn btn-primary" onclick="saveEditPatient()" id="btn-save-edit">Salvar</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: HOME (paciente)
+       ============================================================ -->
+  <div class="screen" id="screen-home">
+    <div class="top-nav" id="top-nav-home">
+      <div class="top-nav-logo">FisioApp</div>
+      <div class="top-nav-links">
+        <button class="nav-link active" onclick="goTo('screen-home')"      id="tnl-home">Home</button>
+        <button class="nav-link"        onclick="goTo('screen-trainings')" id="tnl-train">Treinamentos</button>
+        <button class="nav-link"        onclick="goTo('screen-status')"    id="tnl-status">Status</button>
+        <button class="nav-link"        onclick="goTo('screen-profile')"   id="tnl-profile">Perfil</button>
+      </div>
+    </div>
+    <div class="header" id="home-mobile-header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title">FisioApp</div>
+    </div>
+    <div class="content with-footer">
+      <div style="margin-bottom:22px;">
+        <div style="font-size:.84rem;color:var(--text2);" id="home-date"></div>
+        <div style="font-family:'Outfit',sans-serif;font-size:1.6rem;font-weight:800;margin-top:4px;" id="home-greeting"></div>
+      </div>
+      <div style="font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;margin-bottom:12px;color:var(--text2);" id="home-daily-title">Exercícios Diários</div>
+      <div class="daily-exercises" id="daily-exercises-grid"></div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item active" onclick="switchPatientTab('screen-home',this)"      id="bn-home">   <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span class="nav-label" id="bn-lbl-home">Home</span></button>
+      <button class="nav-item"        onclick="switchPatientTab('screen-trainings',this)" id="bn-train">  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label" id="bn-lbl-train">Treinos</span></button>
+      <button class="nav-item"        onclick="switchPatientTab('screen-status',this)"    id="bn-status"> <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label" id="bn-lbl-status">Status</span></button>
+      <button class="nav-item"        onclick="switchPatientTab('screen-profile',this)"   id="bn-profile"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-label" id="bn-lbl-profile">Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: MEUS TREINAMENTOS (paciente)
+       ============================================================ -->
+  <div class="screen" id="screen-trainings">
+    <div class="top-nav">
+      <div class="top-nav-logo">FisioApp</div>
+      <div class="top-nav-links">
+        <button class="nav-link"        onclick="switchPatientTab('screen-home',null)"      id="tnl2-home">Home</button>
+        <button class="nav-link active" onclick="switchPatientTab('screen-trainings',null)" id="tnl2-train">Treinamentos</button>
+        <button class="nav-link"        onclick="switchPatientTab('screen-status',null)"    id="tnl2-status">Status</button>
+        <button class="nav-link"        onclick="switchPatientTab('screen-profile',null)"   id="tnl2-profile">Perfil</button>
+      </div>
+    </div>
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-trainings">Meus Treinamentos</div>
+    </div>
+    <div class="content with-footer">
+      <div class="day-nav-row">
+        <button class="cal-nav-btn" onclick="trainingDayNav(-1)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="var(--text2)"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="day-nav-label" id="training-day-label"></div>
+        <button class="cal-nav-btn" onclick="trainingDayNav(1)"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="var(--text2)"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div id="training-list"></div>
+      <div id="training-empty" style="text-align:center;color:var(--text3);padding:40px 0;font-size:.9rem;display:none;">
+        <div style="font-size:2rem;margin-bottom:8px;">🌟</div>
+        <div id="training-empty-msg">Nenhum exercício para este dia.</div>
+      </div>
+      <button class="btn btn-primary" id="btn-done-training" onclick="markTrainingDone()" style="margin-top:20px;display:none;">✓ Concluir Treino do Dia</button>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="switchPatientTab('screen-home',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span class="nav-label" id="bn2-lbl-home">Home</span></button>
+      <button class="nav-item active" onclick="switchPatientTab('screen-trainings',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label" id="bn2-lbl-train">Treinos</span></button>
+      <button class="nav-item" onclick="switchPatientTab('screen-status',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label" id="bn2-lbl-status">Status</span></button>
+      <button class="nav-item" onclick="switchPatientTab('screen-profile',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-label" id="bn2-lbl-profile">Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: MEUS STATUS (paciente)
+       ============================================================ -->
+  <div class="screen" id="screen-status">
+    <div class="top-nav">
+      <div class="top-nav-logo">FisioApp</div>
+      <div class="top-nav-links">
+        <button class="nav-link" onclick="switchPatientTab('screen-home',null)">Home</button>
+        <button class="nav-link" onclick="switchPatientTab('screen-trainings',null)">Treinamentos</button>
+        <button class="nav-link active" onclick="switchPatientTab('screen-status',null)">Status</button>
+        <button class="nav-link" onclick="switchPatientTab('screen-profile',null)">Perfil</button>
+      </div>
+    </div>
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-status">Meus Status</div>
+    </div>
+    <div class="content with-footer">
+      <div class="chart-container">
+        <div class="chart-title" id="status-chart-title">Atividade Semanal</div>
+        <canvas id="activityChart" height="160"></canvas>
+      </div>
+      <div class="status-cards" id="status-cards"></div>
+      <div class="card">
+        <div style="font-family:'Outfit',sans-serif;font-weight:700;margin-bottom:12px;" id="status-today-lbl">Hoje</div>
+        <div id="status-daily-rows"></div>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="switchPatientTab('screen-home',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span class="nav-label">Home</span></button>
+      <button class="nav-item" onclick="switchPatientTab('screen-trainings',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Treinos</span></button>
+      <button class="nav-item active" onclick="switchPatientTab('screen-status',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Status</span></button>
+      <button class="nav-item" onclick="switchPatientTab('screen-profile',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-label">Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: MEU PERFIL (paciente)
+       ============================================================ -->
+  <div class="screen" id="screen-profile">
+    <div class="top-nav">
+      <div class="top-nav-logo">FisioApp</div>
+      <div class="top-nav-links">
+        <button class="nav-link" onclick="switchPatientTab('screen-home',null)">Home</button>
+        <button class="nav-link" onclick="switchPatientTab('screen-trainings',null)">Treinamentos</button>
+        <button class="nav-link" onclick="switchPatientTab('screen-status',null)">Status</button>
+        <button class="nav-link active" onclick="switchPatientTab('screen-profile',null)">Perfil</button>
+      </div>
+    </div>
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-myprofile">Meu Perfil</div>
+    </div>
+    <div class="content with-footer">
+      <div style="position:relative;display:flex;flex-direction:column;align-items:center;padding:12px 0 20px;">
+        <div class="profile-avatar" id="myp-avatar"></div>
+        <div style="margin-top:12px;font-family:'Outfit',sans-serif;font-size:1.3rem;font-weight:800;" id="myp-name"></div>
+        <button class="gear-btn" onclick="goTo('screen-settings')" style="top:0;right:20px;">
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--text2)" stroke-width="2"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+        <div class="profile-stats" id="myp-stats"></div>
+      </div>
+      <div class="info-section">
+        <div class="info-section-title" id="myp-section-info">Informações</div>
+        <div id="myp-info-rows"></div>
+      </div>
+      <div style="margin-top:20px;">
+        <button class="btn btn-outline" onclick="goTo('screen-edit-my-profile')" id="btn-edit-my-profile">Editar Perfil</button>
+      </div>
+    </div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="switchPatientTab('screen-home',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg><span class="nav-label">Home</span></button>
+      <button class="nav-item" onclick="switchPatientTab('screen-trainings',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span class="nav-label">Treinos</span></button>
+      <button class="nav-item" onclick="switchPatientTab('screen-status',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg><span class="nav-label">Status</span></button>
+      <button class="nav-item active" onclick="switchPatientTab('screen-profile',this)"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span class="nav-label">Perfil</span></button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: EDITAR MEU PERFIL (paciente)
+       ============================================================ -->
+  <div class="screen" id="screen-edit-my-profile">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-edit-my">Editar Perfil</div>
+    </div>
+    <div class="content">
+      <div style="font-size:.78rem;color:var(--text3);margin-bottom:16px;padding:10px;background:var(--bg-secondary);border-radius:var(--r);" id="edit-my-note">Você só pode editar telefone e logradouro.</div>
+      <div class="form-group"><label class="form-label" id="emp-lbl-phone">Telefone</label><input class="form-input" id="emp-phone" type="tel" placeholder="(00) 00000-0000"/></div>
+      <div class="form-group"><label class="form-label" id="emp-lbl-address">Logradouro</label><input class="form-input" id="emp-address" type="text" placeholder="Rua, nº, bairro"/></div>
+      <button class="btn btn-primary" onclick="saveMyProfile()" id="btn-save-my">Salvar</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SCREEN: CONFIGURAÇÕES (paciente)
+       ============================================================ -->
+  <div class="screen" id="screen-settings">
+    <div class="header">
+      <button class="btn-back" onclick="goBack()"><svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke-width="2.5"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="header-title" id="hd-settings">Configurações</div>
+    </div>
+    <div class="content">
+      <div class="settings-section">
+        <div class="settings-title" id="set-section-appear">Aparência</div>
+        <div class="card">
+          <div class="settings-row">
+            <div>
+              <div class="settings-row-label" id="set-dark-label">Modo Escuro</div>
+              <div class="settings-row-sub"   id="set-dark-sub">Alterna entre tema claro e escuro</div>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="toggle-dark" onchange="toggleDarkMode(this.checked)"/>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="settings-title" id="set-section-lang">Idioma</div>
+        <div class="card">
+          <div class="settings-row">
+            <div class="settings-row-label" id="set-lang-label">Linguagem</div>
+            <div class="lang-btns">
+              <button class="lang-btn active" id="lang-pt" onclick="setLang('pt')">PT</button>
+              <button class="lang-btn"        id="lang-en" onclick="setLang('en')">EN</button>
+              <button class="lang-btn"        id="lang-es" onclick="setLang('es')">ES</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="settings-section">
+        <div class="card">
+          <div class="settings-row" style="cursor:pointer;" onclick="doLogout()">
+            <div class="settings-row-label" style="color:var(--accent2);" id="set-logout">Sair da Conta</div>
+            <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="var(--accent2)" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAIS
+       ============================================================ -->
+
+  <!-- Modal: escolher exercício -->
+  <div class="modal-overlay hidden" id="modal-exercise-picker">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="modal-ex-title">Escolher Exercício</div>
+      <div id="exercise-options-list"></div>
+      <div style="margin-top:12px;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-exercise-picker')" id="modal-cancel-btn">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: confirmar exercício -->
+  <div class="modal-overlay hidden" id="modal-exercise-confirm">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="modal-confirm-title">Confirmar Exercício</div>
+      <div style="font-size:.92rem;color:var(--text2);margin-bottom:20px;" id="modal-confirm-msg">Tem certeza que quer adicionar esse exercício à lista?</div>
+      <div id="confirm-exercise-preview" style="margin-bottom:20px;"></div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-secondary" onclick="backToExercisePicker()" id="btn-no">Não</button>
+        <button class="btn btn-primary"   onclick="confirmAddExercise()"   id="btn-yes">Sim, adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: vídeo de exercício (paciente) -->
+  <div class="modal-overlay hidden" id="modal-video">
+    <div class="video-modal-content">
+      <iframe id="video-iframe" class="video-embed" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+      <div class="video-modal-body">
+        <div style="font-family:'Outfit',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:8px;" id="video-title"></div>
+        <div style="font-size:.85rem;color:var(--text2);margin-bottom:16px;" id="video-desc"></div>
+        <button class="btn btn-secondary" onclick="closeVideoModal()">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: esqueci minha senha -->
+  <div class="modal-overlay hidden" id="modal-forgot">
+    <div class="modal">
+      <div class="modal-handle"></div>
+      <div class="modal-title" id="forgot-title">Recuperar Senha</div>
+      <div style="font-size:.88rem;color:var(--text2);margin-bottom:16px;" id="forgot-desc">Digite seu email para receber instruções.</div>
+      <div class="form-group">
+        <input class="form-input" id="forgot-email" type="email" placeholder="seu@email.com"/>
+      </div>
+      <div style="display:flex;gap:10px;">
+        <button class="btn btn-secondary" onclick="closeModal('modal-forgot')">Cancelar</button>
+        <button class="btn btn-primary"   onclick="sendForgotPw()" id="btn-send-forgot">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- #app -->
+
+<!-- ============================================================
+     JAVASCRIPT — data.js primeiro (estado e constantes),
+     depois app.js (roteamento/tema/i18n), e por último os
+     módulos de cada tela (que dependem dos anteriores)
+     ============================================================ -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/patients.js"></script>
+<script src="js/register-patient.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/exercises.js"></script>
+<script src="js/patient-profile.js"></script>
+<script src="js/home.js"></script>
+<script src="js/trainings.js"></script>
+<script src="js/status.js"></script>
+<script src="js/profile.js"></script>
+
+</body>
+</html>

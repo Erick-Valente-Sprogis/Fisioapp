@@ -1,0 +1,105 @@
+/* ============================================================
+   EXERCISES.CSS — Tela de exercícios (ADM) e modal de seleção
+   ============================================================ */
+
+/* ---- LISTA DE EXERCÍCIOS ---- */
+.exercise-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.exercise-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: var(--bg-card);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+
+.exercise-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.exercise-icon svg { stroke: #fff; width: 22px; height: 22px; }
+
+.exercise-info  { flex: 1; }
+.exercise-name  { font-weight: 600; font-size: .9rem; }
+.exercise-desc  { font-size: .78rem; color: var(--text2); margin-top: 2px; }
+
+.exercise-remove {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255, 110, 110, .15);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- BOTÃO ADICIONAR (+ dashed) ---- */
+.add-exercise-btn {
+  width: 100%;
+  padding: 16px;
+  border: 2px dashed var(--border);
+  border-radius: var(--r-lg);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text2);
+  font-size: .9rem;
+  font-weight: 600;
+  transition: var(--ease) .18s;
+  margin-top: 16px;
+}
+
+.add-exercise-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(11, 94, 94, .04);
+}
+
+/* ---- MODAL: OPÇÕES DE EXERCÍCIO ---- */
+.exercise-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px;
+  border-radius: var(--r);
+  cursor: pointer;
+  transition: var(--ease) .15s;
+  margin-bottom: 6px;
+  border: 1.5px solid transparent;
+}
+
+.exercise-option:hover  { background: var(--bg-secondary); border-color: var(--border); }
+.exercise-option.active { background: rgba(11, 94, 94, .08); border-color: var(--primary); }
+
+.exercise-option-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.exercise-option-icon svg { stroke: #fff; width: 20px; height: 20px; }

@@ -1,0 +1,96 @@
+/* ============================================================
+   PROFILE.CSS — Telas de perfil (ADM e paciente)
+   ============================================================ */
+
+/* ---- AVATAR WRAP ---- */
+.profile-avatar-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 28px 20px 20px;
+  gap: 12px;
+}
+
+.profile-avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid var(--primary);
+  background: var(--bg-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  overflow: hidden;
+  position: relative;
+}
+
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.profile-name {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.profile-sub {
+  font-size: .85rem;
+  color: var(--text2);
+  text-align: center;
+}
+
+/* ---- STATS PILLS ---- */
+.profile-stats {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.stat-pill {
+  padding: 8px 16px;
+  background: var(--bg-secondary);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-pill-val {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.stat-pill-label { font-size: .68rem; color: var(--text2); }
+
+/* ---- INFO ROWS ---- */
+.info-section { margin-top: 20px; }
+
+.info-section-title {
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 10px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border2);
+  gap: 12px;
+}
+
+.info-row:last-child { border-bottom: none; }
+.info-icon           { color: var(--primary); }
+.info-label          { font-size: .8rem; color: var(--text2); flex: 1; }
+.info-value          { font-size: .9rem; font-weight: 600; color: var(--text); }
